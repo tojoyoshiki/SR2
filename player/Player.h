@@ -88,7 +88,7 @@ private:
     }
 	BulletType bulletType_ = BulletType::Normal;
 	BulletType previousBulletType_ = BulletType::Normal; // 记录上一次的子弹类型
-    std::list<BaseBullet*> bullets_;
+    std::list<Bullet*> bullets_;
 	std::list<OrbitBullet*> orbitBullets_;  // 存储环绕子弹
 
 	  int fireRate_ = 60;
@@ -174,7 +174,7 @@ Model* bulletWindStone_ = nullptr;
 
 	void Attack();
 		// 弾リストを取得
-	const std::list<BaseBullet*>& GetBullets() const { return bullets_; }
+	const std::list<Bullet*>& GetBullets() const { return bullets_; }
 	  // 返回环绕子弹列表
     const std::list<OrbitBullet*>& GetOrbitBullets() const { return orbitBullets_; }
 

@@ -31,7 +31,7 @@ Player::~Player() {
     delete bulletIceStone_;
     delete bulletIceWind_;
     delete bulletWindStone_;
-	for (BaseBullet* bullet : bullets_) {
+	for (Bullet* bullet : bullets_) {
 		delete bullet;
 	};
     for (OrbitBullet* bullet : orbitBullets_) {
@@ -86,7 +86,7 @@ bulletWindStone_ = Model::CreateFromOBJ("windStone", true);
 }
 
 void Player::Update() {
-     bullets_.remove_if([](BaseBullet* bullet) {
+     bullets_.remove_if([](Bullet* bullet) {
         if (bullet->IsDead()) {
             delete bullet; 
             return true; 
@@ -206,7 +206,7 @@ velocity_.y = std::clamp(velocity_.y, -currentMaxSpeed, currentMaxSpeed);
         tripleShotTimer_--;
         if (tripleShotTimer_ <= 0) {
             // 生成单个子弹
-            std::vector<BaseBullet*> newBullets;
+            std::vector<Bullet*> newBullets;
             float length = sqrt(dx * dx + dy * dy);
              float rotation = atan2(dy, dx);
             KamataEngine::Vector3 direction = { dx / length, dy / length, 0.0f };
@@ -242,7 +242,7 @@ velocity_.y = std::clamp(velocity_.y, -currentMaxSpeed, currentMaxSpeed);
                 newBullets = BulletFactory::CreateBullet(BulletType::Spread, selectedModel, &worldPos, velocity, rotation);
             }
             // 添加子弹
-            for (BaseBullet* bullet : newBullets) {
+            for (Bullet* bullet : newBullets) {
                 bullets_.push_back(bullet);
             }
 
@@ -255,7 +255,7 @@ velocity_.y = std::clamp(velocity_.y, -currentMaxSpeed, currentMaxSpeed);
         Attack();  // 自动开火
         fireTimer_ = (bulletType_ == BulletType::Accelerating||bulletType_ == BulletType::AcceleratingTripleShot||bulletType_ == BulletType::AcceleratingSpread) ? 30 : fireRate_; // 重新设置射击间隔
     }
-	for(BaseBullet* bullet : bullets_) {
+	for(Bullet* bullet : bullets_) {
 		bullet->Update();
 	}
     for(OrbitBullet* bullet : orbitBullets_) {
@@ -312,7 +312,7 @@ void Player::Draw()
 {
 
     model_->Draw(worldTransform_, *camera_);
-    for (BaseBullet* bullet : bullets_) {
+    for (Bullet* bullet : bullets_) {
         bullet->Draw(*camera_);
     }
     for (OrbitBullet* bullet : orbitBullets_) {
@@ -469,7 +469,7 @@ void Player::Attack() {
         return;
     }
 
-    std::vector<BaseBullet*> newBullets;
+    std::vector<Bullet*> newBullets;
     std::vector<OrbitBullet*> newBulletsO;
 
     // 获取鼠标方向（原逻辑）
@@ -534,7 +534,7 @@ void Player::Attack() {
     }
 
     // 添加子弹到列表
-    for (BaseBullet* bullet : newBullets) {
+    for (Bullet* bullet : newBullets) {
         bullets_.push_back(bullet);
     }
 }

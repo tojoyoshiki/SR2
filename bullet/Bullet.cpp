@@ -1,6 +1,6 @@
-#include "BaseBullet.h"
+#include "Bullet.h"
 
-void BaseBullet::Initialize(KamataEngine::Model* model, KamataEngine::Vector3& position, const KamataEngine::Vector3& velocity,float rotationZ) {
+void Bullet::Initialize(KamataEngine::Model* model, KamataEngine::Vector3& position, const KamataEngine::Vector3& velocity,float rotationZ) {
    assert(model);
 
 	model_ = model;
@@ -13,7 +13,7 @@ void BaseBullet::Initialize(KamataEngine::Model* model, KamataEngine::Vector3& p
      delayTimer_ = 0;
 }
 
-void BaseBullet::Update()
+void Bullet::Update()
 {
  if (delayTimer_ > 0) {
         delayTimer_--;
@@ -37,15 +37,15 @@ void BaseBullet::Update()
     worldTransform_.UpdateMatrix(); 
 }
 
-void BaseBullet::Draw(const KamataEngine::Camera& camera) {
+void Bullet::Draw(const KamataEngine::Camera& camera) {
     model_->Draw(worldTransform_, camera);
 }
 
-void BaseBullet::OnCollision() {
+void Bullet::OnCollision() {
     isDead_ = true; // 标记子弹为待销毁
     hasHit_ = true; // 确保不会重复检测
 }
-KamataEngine::Vector3 BaseBullet::GetWorldPosition()
+KamataEngine::Vector3 Bullet::GetWorldPosition()
 {
    KamataEngine::Vector3 worldPos;
     worldPos.x = worldTransform_.matWorld_.m[3][0]; // ワールド行列のX平行移動成分

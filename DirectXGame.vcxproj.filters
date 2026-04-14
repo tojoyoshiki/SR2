@@ -51,7 +51,7 @@
     <ClCompile Include="scene\TitleScene.cpp">
       <Filter>Scene</Filter>
     </ClCompile>
-    <ClCompile Include="bullet\BaseBullet.cpp">
+    <ClCompile Include="bullet\Bullet.cpp">
       <Filter>Bullet</Filter>
     </ClCompile>
     <ClCompile Include="enemy\DeathParticles.cpp">
@@ -159,7 +159,7 @@
     <ClInclude Include="scene\TitleScene.h">
       <Filter>Scene</Filter>
     </ClInclude>
-    <ClInclude Include="bullet\BaseBullet.h">
+    <ClInclude Include="bullet\Bullet.h">
       <Filter>Bullet</Filter>
     </ClInclude>
     <ClInclude Include="enemy\Boss.h">

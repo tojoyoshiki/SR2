@@ -6,7 +6,8 @@
 #include <cassert>
 #include <base/TextureManager.h>
 #include <3d/ObjectColor.h>
-class BaseBullet {
+
+class Bullet {
 protected:
     KamataEngine::Model* model_;
     KamataEngine::WorldTransform worldTransform_;
@@ -20,7 +21,7 @@ protected:
      bool hasHit_ = false; // 标记子弹是否已击中敌人
      
 public:
-    virtual ~BaseBullet() {}
+    virtual ~Bullet() {}
     virtual void Initialize(KamataEngine::Model* model, KamataEngine::Vector3& position, const KamataEngine::Vector3& velocity,float rotationZ);
     virtual void Update();
     virtual void Draw(const KamataEngine::Camera& camera);

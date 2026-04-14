@@ -6,7 +6,9 @@
 #include <cassert>
 #include <base/TextureManager.h>
 #include <3d/ObjectColor.h>
-class OrbitBullet {
+#include "Bullet.h"
+
+class OrbitBullet : public Bullet {
 protected:
     float angle_ = 0.0f;  // 子弹的角度
     float radius_ = 3.0f; // 子弹围绕玩家的半径

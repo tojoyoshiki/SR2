@@ -585,11 +585,11 @@ void GameScene::CheckAllcollisiions()
 		}
 	}
 	//自弾リストの取得
-	const std::list<BaseBullet*>& playerBullets = player_->GetBullets();
+	const std::list<Bullet*>& playerBullets = player_->GetBullets();
 	const std::list<OrbitBullet*>& orbitBullets = player_->GetOrbitBullets();
 		#pragma region 自弾と敵キャラの当たり判定
 // 自弾と敵キャラの当たり判定
-    for (BaseBullet* bullet : playerBullets) {
+    for (Bullet* bullet : playerBullets) {
         if (bullet->IsDead() || bullet->HasHit()) continue; // 跳过已击中或已销毁的子弹
 
         for (Enemy* enemy : enemys_) {

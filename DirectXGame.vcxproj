@@ -106,7 +106,7 @@
     </FxCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="bullet\BaseBullet.cpp" />
+    <ClCompile Include="bullet\Bullet.cpp" />
     <ClCompile Include="bullet\OrbitBullet.cpp" />
     <ClCompile Include="camera\CameraController.cpp" />
     <ClCompile Include="enemy\Boss.cpp" />
@@ -204,7 +204,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AABB.h" />
-    <ClInclude Include="bullet\BaseBullet.h" />
+    <ClInclude Include="bullet\Bullet.h" />
     <ClInclude Include="bullet\BulletFactory.h" />
     <ClInclude Include="bullet\OrbitBullet.h" />
     <ClInclude Include="camera\CameraController.h" />

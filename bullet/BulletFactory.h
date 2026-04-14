@@ -1,5 +1,5 @@
 #pragma once
-#include "BaseBullet.h"
+#include "Bullet.h"
 #include "OrbitBullet.h"
 
 enum class BulletType {
@@ -21,15 +21,15 @@ public:
 
 
 
-    static std::vector<BaseBullet*> CreateBullet(BulletType type, KamataEngine::Model* model,
+    static std::vector<Bullet*> CreateBullet(BulletType type, KamataEngine::Model* model,
         KamataEngine::Vector3* position,
         const KamataEngine::Vector3& velocity,
         float rotation, KamataEngine::Vector3 acceleration = { 0.0f, 0.0f, 0.0f }) {
-        std::vector<BaseBullet*> bullets;
+        std::vector<Bullet*> bullets;
 
         switch (type) {
         case BulletType::Normal: {
-            BaseBullet* bullet = new BaseBullet();  // 直接使用 BaseBullet
+            Bullet* bullet = new Bullet();  // 直接使用 BaseBullet
             bullet->Initialize(model, *position, velocity, rotation);
             bullet->objectColor_ = std::make_unique<ObjectColor>();
             bullet->objectColor_->Initialize();
@@ -46,7 +46,7 @@ public:
                     sin(rotation + angleOffset) * 1.0f,
                     0
                 );
-                BaseBullet* bullet = new BaseBullet(); // 直接使用 BaseBullet
+                Bullet* bullet = new Bullet(); // 直接使用 BaseBullet
                 bullet->Initialize(model, *position, spreadVelocity, rotation);
                 bullet->objectColor_ = std::make_unique<ObjectColor>();
                 bullet->objectColor_->Initialize();
@@ -73,7 +73,7 @@ public:
         case BulletType::Accelerating: {
 
             // 让子弹在 `Update` 内增加速度
-            struct AcceleratingBullet : public BaseBullet {
+            struct AcceleratingBullet : public Bullet {
                 KamataEngine::Vector3 acceleration_;
                 AcceleratingBullet(KamataEngine::Vector3 accel) : acceleration_(accel) {}
 
@@ -83,7 +83,7 @@ public:
                         return;
                     }
                     velocity_ += acceleration_; // 速度增加
-                    BaseBullet::Update();
+                    Bullet::Update();
                 }
             };
 
@@ -109,12 +109,12 @@ public:
         }
         case BulletType::AcceleratingTripleShot: {
             // 生成三连发子弹，每颗子弹都有加速度
-            struct AcceleratingBullet : public BaseBullet {
+            struct AcceleratingBullet : public Bullet {
                 KamataEngine::Vector3 acceleration_;
                 AcceleratingBullet(KamataEngine::Vector3 accel) : acceleration_(accel) {}
                 void Update() override {
                     velocity_ += acceleration_; // 每帧增加速度
-                    BaseBullet::Update();
+                    Bullet::Update();
                 }
             };
             //for (int j = 0; j < 3; ++j) { // 三连发
@@ -129,13 +129,13 @@ public:
             break;
         }
         case BulletType::AcceleratingSpread: {
-            struct AcceleratingBullet : public BaseBullet {
+            struct AcceleratingBullet : public Bullet {
                 KamataEngine::Vector3 acceleration_;
                 AcceleratingBullet(KamataEngine::Vector3 accel) : acceleration_(accel) {}
 
                 void Update() override {
                     velocity_ += acceleration_;  // 速度增加
-                    BaseBullet::Update();
+                    Bullet::Update();
                 }
             };
 

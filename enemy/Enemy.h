@@ -5,7 +5,6 @@
 #include "assert.h"
 #include "math/Vector3.h"
 #include "myMath.h"
-
 #include <list>
 /// <summary>
 /// 敵
@@ -22,7 +21,6 @@ enum class Phase {
 	Leave,    // 離脱する
 	Attack,   //攻击
 };
-
 
 
 class Enemy {
