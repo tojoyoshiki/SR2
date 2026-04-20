@@ -3,17 +3,17 @@
 #include "OrbitBullet.h"
 
 enum class BulletType {
-    Normal,   // 普通子弹
-    Spread,   // 散射弹
-    TripleShot,// 三连发
+    Normal,
+    Spread,
+    TripleShot,
     Orbit,
-    Accelerating, // 新增加速子弹类型
-    SpreadTripleShot,   // 散射弹三连发
-    AcceleratingTripleShot,//加速三连发
-    AcceleratingOrbit,//加快环绕速度，並扩大环绕范围
-    AcceleratingSpread,//加速散单
-    SpreadOrbit,//环绕子弹变为8个
-    TripleShotOrbit,//环绕子弹不会消失
+    Accelerating,
+    SpreadTripleShot,
+    AcceleratingTripleShot,
+    AcceleratingOrbit,
+    AcceleratingSpread,
+    SpreadOrbit,
+    TripleShotOrbit,
 
 };
 class BulletFactory {
