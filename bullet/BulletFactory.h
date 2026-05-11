@@ -16,10 +16,10 @@ enum class BulletType {
     TripleShotOrbit,
 
 };
-class BulletFactory {
+
+class BulletFactory : public Bullet{
+
 public:
-
-
 
     static std::vector<Bullet*> CreateBullet(BulletType type, KamataEngine::Model* model,
         KamataEngine::Vector3* position,

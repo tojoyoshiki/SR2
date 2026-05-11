@@ -21,7 +21,7 @@ protected:
      bool hasHit_ = false; // 标记子弹是否已击中敌人
      
 public:
-    virtual ~Bullet() {}
+	 virtual ~Bullet() = default;
     virtual void Initialize(KamataEngine::Model* model, KamataEngine::Vector3& position, const KamataEngine::Vector3& velocity,float rotationZ);
     virtual void Update();
     virtual void Draw(const KamataEngine::Camera& camera);
