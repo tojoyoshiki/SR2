@@ -19,8 +19,6 @@ enum class BulletType {
 class BulletFactory {
 public:
 
-
-
     static std::vector<BaseBullet*> CreateBullet(BulletType type, KamataEngine::Model* model,
         KamataEngine::Vector3* position,
         const KamataEngine::Vector3& velocity,
@@ -31,9 +29,7 @@ public:
         case BulletType::Normal: {
             BaseBullet* bullet = new BaseBullet();  // 直接使用 BaseBullet
             bullet->Initialize(model, *position, velocity, rotation);
-            bullet->objectColor_ = std::make_unique<ObjectColor>();
-            bullet->objectColor_->Initialize();
-            bullet->objectColor_->SetColor({0.0f, 1.0f, 0.5f, 1.0f});
+			bullet->InitializeColor({0.0f, 1.0f, 0.5f, 1.0f});
             bullets.push_back(bullet);
             break;
         }
@@ -48,9 +44,7 @@ public:
                 );
                 BaseBullet* bullet = new BaseBullet(); // 直接使用 BaseBullet
                 bullet->Initialize(model, *position, spreadVelocity, rotation);
-                bullet->objectColor_ = std::make_unique<ObjectColor>();
-                bullet->objectColor_->Initialize();
-                bullet->objectColor_->SetColor({ 1.0f, 1.0f, 0.0f, 1.0f });
+				bullet->InitializeColor({1.0f, 1.0f, 0.0f, 1.0f});
                 bullets.push_back(bullet);
             }
             break;

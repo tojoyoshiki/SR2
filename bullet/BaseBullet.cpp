@@ -53,3 +53,18 @@ KamataEngine::Vector3 BaseBullet::GetWorldPosition()
     worldPos.z = worldTransform_.matWorld_.m[3][2]; // ワールド行列のZ平行移動成分
     return worldPos;
 }
+
+void BaseBullet::InitializeColor(const KamataEngine::Vector4& color) {
+	objectColor_ = std::make_unique<KamataEngine::ObjectColor>();
+	objectColor_->Initialize();
+	objectColor_->SetColor(color);
+}
+
+void BaseBullet::SetBulletColor(const KamataEngine::Vector4& color) {
+	if (!objectColor_) {
+		objectColor_ = std::make_unique<KamataEngine::ObjectColor>();
+		objectColor_->Initialize();
+	}
+
+	objectColor_->SetColor(color);
+}
